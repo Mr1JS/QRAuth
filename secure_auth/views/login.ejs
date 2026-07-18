@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Secure Login</title>
+
+    <style>
+        body {
+            background: #111;
+            color: white;
+            font-family: Arial, sans-serif;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #222;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        img {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            width: 250px;
+        }
+
+        .refresh-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+
+            padding: 10px 14px;
+
+            font-size: 20px;
+
+            border-radius: 10px;
+            border: none;
+
+            cursor: pointer;
+        }
+
+        .uuid {
+            margin-top: 15px;
+            font-size: 12px;
+            color: gray;
+            word-break: break-all;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Refresh -->
+    <button onclick="window.location.href='/api/login'" class="refresh-btn">
+        🔄
+    </button>
+
+    <div class="container">
+
+        <h1>Secure Login</h1>
+
+        <h3>Scan QR Code with your App</h3>
+
+        <img src="<%= qr %>" alt="QR Code">
+
+        <p>UUID:</p>
+
+        <div class="uuid" id="uuid">
+            <%= uuid %>
+        </div>
+
+    </div>
+
+    <script src="scripts/script.js"></script>
+
+</body>
+
+</html>
